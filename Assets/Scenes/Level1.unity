@@ -1703,6 +1703,7 @@ MonoBehaviour:
   prefab: {fileID: 5497271557445007431, guid: e26239827a3ce4bb28f341fe89380efc, type: 3}
   startCount: 20
   usePool: 1
+  testBurst: 0
 --- !u!4 &1281178055
 Transform:
   m_ObjectHideFlags: 0

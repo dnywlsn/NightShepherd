@@ -11,8 +11,10 @@ public class EffectPool : MonoBehaviour
     public GameObject prefab;
     public int startCount = 20;
     public bool usePool = true;
+    public bool testBurst = false;   // for the Profiler: 300 puffs every second
 
     Stack<GameObject> free = new Stack<GameObject>();
+    float burstTimer;
 
     void Awake()
     {
@@ -35,13 +37,35 @@ public class EffectPool : MonoBehaviour
     void Update()
     {
         // test for the Profiler: F2 makes 300 puffs at once
-        if (Input.GetKeyDown(KeyCode.F2))
+        // or tick "Test Burst" and it does the same every second
+        bool burst = Input.GetKeyDown(KeyCode.F2);
+        if (testBurst)
         {
+            burstTimer -= Time.deltaTime;
+            if (burstTimer <= 0f)
+            {
+                burst = true;
+                burstTimer = 1f;
+            }
+        }
+
+        if (burst)
+        {
+            // measure the time and the memory of this burst (we compare usePool on and off)
+            long memBefore = System.GC.GetTotalMemory(false);
+            System.Diagnostics.Stopwatch timer = System.Diagnostics.Stopwatch.StartNew();
+
             for (int i = 0; i < 300; i++)
             {
                 Vector3 pos = new Vector3(Random.Range(-8f, 8f), Random.Range(-5f, 5f), 0);
                 Get(pos);
             }
+
+            timer.Stop();
+            long memAfter = System.GC.GetTotalMemory(false);
+            Debug.Log("Burst of 300 puffs, usePool=" + usePool +
+                      ", time " + timer.Elapsed.TotalMilliseconds.ToString("F2") + " ms" +
+                      ", managed memory change " + ((memAfter - memBefore) / 1024) + " KB");
         }
     }
 
