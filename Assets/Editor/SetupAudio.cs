@@ -18,6 +18,13 @@ public class SetupAudio
     {
         UnityEngine.SceneManagement.Scene scene = EditorSceneManager.OpenScene(scenePath);
 
+        // the camera needs an AudioListener, otherwise nothing can be heard
+        Camera cam = Object.FindFirstObjectByType<Camera>();
+        if (cam != null && cam.GetComponent<AudioListener>() == null)
+        {
+            cam.gameObject.AddComponent<AudioListener>();
+        }
+
         GameObject old = GameObject.Find("AudioManager");
         if (old != null) Object.DestroyImmediate(old);
 
