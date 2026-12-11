@@ -22,6 +22,10 @@ public static class Loc
         { "next_level",  new string[] { "Next level", "Следующий уровень", "Келесі деңгей" } },
         { "sound_on",    new string[] { "Sound: on", "Звук: вкл", "Дыбыс: қосулы" } },
         { "sound_off",   new string[] { "Sound: off", "Звук: выкл", "Дыбыс: өшірулі" } },
+        { "hint",        new string[] {
+            "Touch the screen and drag to walk.\nKeep the sheep inside the lantern light.\nWolves and foxes fear light, but the oil runs out - pick up oil cans!",
+            "Води пальцем по экрану, чтобы идти.\nДержи овец в свете фонаря.\nВолки и лисы боятся света, но масло кончается - собирай канистры!",
+            "Жүру үшін экранды сүйреңіз.\nҚойларды шам жарығында ұстаңыз.\nҚасқыр мен түлкі жарықтан қорқады, бірақ май таусылады - канистраларды жинаңыз!" } },
         { "lang_name",   new string[] { "English", "Русский", "Қазақша" } }
     };
 
