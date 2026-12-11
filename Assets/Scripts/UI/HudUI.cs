@@ -41,6 +41,13 @@ public class HudUI : MonoBehaviour
         }
     }
 
+    // called by the "watch ad" button
+    public void OnWatchAd()
+    {
+        AudioManager.PlayClick();
+        if (AdManager.Instance != null) AdManager.Instance.ShowRewarded();
+    }
+
     // called by the Restart button
     public void OnRestart()
     {

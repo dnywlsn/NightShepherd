@@ -18,6 +18,7 @@ public static class Loc
         { "lantern_oil", new string[] { "Lantern oil", "Масло фонаря", "Шам майы" } },
         { "win",         new string[] { "Dawn! You saved the flock", "Рассвет! Стадо спасено", "Таң атты! Отар аман" } },
         { "lose",        new string[] { "The flock is lost", "Стадо потеряно", "Отар жоғалды" } },
+        { "watch_ad",    new string[] { "Watch ad: refill oil", "Реклама: масло", "Жарнама: май" } },
         { "lang_name",   new string[] { "English", "Русский", "Қазақша" } }
     };
 
