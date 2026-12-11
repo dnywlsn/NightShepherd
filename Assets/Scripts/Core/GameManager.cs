@@ -49,6 +49,7 @@ public class GameManager : MonoBehaviour
     {
         gameOver = true;
         won = true;
+        AudioManager.PlayWin();
         Debug.Log("Dawn! You win.");
     }
 
@@ -56,6 +57,7 @@ public class GameManager : MonoBehaviour
     {
         gameOver = true;
         won = false;
+        AudioManager.PlayLose();
         Debug.Log("You lost the flock.");
     }
 

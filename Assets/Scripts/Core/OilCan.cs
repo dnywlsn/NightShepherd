@@ -12,6 +12,7 @@ public class OilCan : MonoBehaviour
         if (lantern != null)
         {
             lantern.AddOil(oilAmount);
+            AudioManager.PlayOil();
             Destroy(gameObject);
         }
     }
