@@ -11,6 +11,7 @@ public class HudUI : MonoBehaviour
     public Image oilBar;        // Image with type Filled
     public GameObject endPanel;
     public Text endText;
+    public GameObject nextButton;   // shown only after a win if there is a next level
 
     Lantern lantern;
 
@@ -38,6 +39,12 @@ public class HudUI : MonoBehaviour
             endPanel.SetActive(true);
             if (gm.won) endText.text = Loc.Get("win");
             else endText.text = Loc.Get("lose");
+
+            if (nextButton != null)
+            {
+                bool hasNext = gm.won && gm.level != null && gm.level.nextScene != "";
+                nextButton.SetActive(hasNext);
+            }
         }
     }
 
@@ -53,6 +60,13 @@ public class HudUI : MonoBehaviour
     {
         AudioManager.PlayClick();
         GameManager.Instance.Restart();
+    }
+
+    // called by the Next level button
+    public void OnNext()
+    {
+        AudioManager.PlayClick();
+        SceneManager.LoadScene(GameManager.Instance.level.nextScene);
     }
 
     // called by the Menu button

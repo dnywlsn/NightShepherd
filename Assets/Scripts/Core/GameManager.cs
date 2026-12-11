@@ -12,11 +12,19 @@ public class GameManager : MonoBehaviour
     public int sheepAlive;
     public float timeLeft;
     public bool gameOver;
+    public LevelData level;       // numbers of this level (can be empty)
+    public float enemySpeedMultiplier = 1f;
     public bool won;          // true if the player won (used by the UI)
 
     void Awake()
     {
         Instance = this;
+        if (level != null)
+        {
+            nightLength = level.nightLength;
+            sheepToWin = level.sheepToWin;
+            enemySpeedMultiplier = level.enemySpeedMultiplier;
+        }
     }
 
     void Start()
@@ -49,6 +57,7 @@ public class GameManager : MonoBehaviour
     {
         gameOver = true;
         won = true;
+        if (level != null) SaveData.Unlock(level.number + 1);
         AudioManager.PlayWin();
         Debug.Log("Dawn! You win.");
     }

@@ -1,13 +1,28 @@
 using UnityEngine;
+using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 
 // Main menu buttons. Buttons call these methods.
 public class MainMenu : MonoBehaviour
 {
+    public Text soundLabel;
+
+    void OnEnable()
+    {
+        RefreshSound();
+        Loc.OnChanged += RefreshSound;
+    }
+
+    void OnDisable()
+    {
+        Loc.OnChanged -= RefreshSound;
+    }
+
+    // Play continues from the highest unlocked level
     public void Play()
     {
         AudioManager.PlayClick();
-        SceneManager.LoadScene("Level1");
+        SceneManager.LoadScene("Level" + SaveData.Unlocked);
     }
 
     // language button: English -> Russian -> Kazakh
@@ -15,6 +30,22 @@ public class MainMenu : MonoBehaviour
     {
         AudioManager.PlayClick();
         Loc.Next();
+    }
+
+    // sound on / off, saved
+    public void ToggleSound()
+    {
+        SaveData.SetSound(!SaveData.SoundOn);
+        AudioManager.PlayClick();
+        RefreshSound();
+    }
+
+    void RefreshSound()
+    {
+        if (soundLabel != null)
+        {
+            soundLabel.text = Loc.Get(SaveData.SoundOn ? "sound_on" : "sound_off");
+        }
     }
 
     public void Quit()

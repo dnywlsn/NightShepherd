@@ -19,6 +19,9 @@ public static class Loc
         { "win",         new string[] { "Dawn! You saved the flock", "Рассвет! Стадо спасено", "Таң атты! Отар аман" } },
         { "lose",        new string[] { "The flock is lost", "Стадо потеряно", "Отар жоғалды" } },
         { "watch_ad",    new string[] { "Watch ad: refill oil", "Реклама: масло", "Жарнама: май" } },
+        { "next_level",  new string[] { "Next level", "Следующий уровень", "Келесі деңгей" } },
+        { "sound_on",    new string[] { "Sound: on", "Звук: вкл", "Дыбыс: қосулы" } },
+        { "sound_off",   new string[] { "Sound: off", "Звук: выкл", "Дыбыс: өшірулі" } },
         { "lang_name",   new string[] { "English", "Русский", "Қазақша" } }
     };
 

@@ -18,6 +18,16 @@ public class Fox : MonoBehaviour
 
     void Start()
     {
+        // own copy of the data, so the level speed does not change the asset
+        data = Instantiate(data);
+        if (GameManager.Instance != null)
+        {
+            float m = GameManager.Instance.enemySpeedMultiplier;
+            data.patrolSpeed *= m;
+            data.chaseSpeed *= m;
+            data.fearSpeed *= m;
+        }
+
         rb = GetComponent<Rigidbody2D>();
         rb.gravityScale = 0f;
         lantern = FindFirstObjectByType<Lantern>();
