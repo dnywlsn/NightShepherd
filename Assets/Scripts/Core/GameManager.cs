@@ -12,6 +12,7 @@ public class GameManager : MonoBehaviour
     public int sheepAlive;
     public float timeLeft;
     public bool gameOver;
+    public bool won;          // true if the player won (used by the UI)
 
     void Awake()
     {
@@ -47,12 +48,14 @@ public class GameManager : MonoBehaviour
     public void Win()
     {
         gameOver = true;
+        won = true;
         Debug.Log("Dawn! You win.");
     }
 
     public void Lose()
     {
         gameOver = true;
+        won = false;
         Debug.Log("You lost the flock.");
     }
 
