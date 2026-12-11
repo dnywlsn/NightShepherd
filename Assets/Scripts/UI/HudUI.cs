@@ -25,8 +25,8 @@ public class HudUI : MonoBehaviour
         GameManager gm = GameManager.Instance;
         if (gm == null) return;
 
-        timerText.text = "Dawn in: " + Mathf.CeilToInt(gm.timeLeft) + " s";
-        sheepText.text = "Sheep: " + gm.sheepAlive;
+        timerText.text = Loc.Get("dawn_in") + Mathf.CeilToInt(gm.timeLeft) + Loc.Get("sec");
+        sheepText.text = Loc.Get("sheep") + gm.sheepAlive;
 
         if (lantern != null)
         {
@@ -36,8 +36,8 @@ public class HudUI : MonoBehaviour
         if (gm.gameOver && !endPanel.activeSelf)
         {
             endPanel.SetActive(true);
-            if (gm.won) endText.text = "Dawn! You saved the flock";
-            else endText.text = "The flock is lost";
+            if (gm.won) endText.text = Loc.Get("win");
+            else endText.text = Loc.Get("lose");
         }
     }
 

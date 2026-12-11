@@ -48,13 +48,16 @@ public class SetupUI
 
         MakeText(canvas.transform, "Title", "Night Shepherd", 110, new Vector2(0.5f, 0.5f),
                  new Vector2(0, 250), new Vector2(1400, 160), TextAnchor.MiddleCenter);
-        Button play = MakeButton(canvas.transform, "PlayButton", "Play", new Vector2(0, 20));
-        Button quit = MakeButton(canvas.transform, "QuitButton", "Quit", new Vector2(0, -140));
+        Button play = MakeButton(canvas.transform, "PlayButton", "play", new Vector2(0, 20));
+        Button quit = MakeButton(canvas.transform, "QuitButton", "quit", new Vector2(0, -140));
 
         GameObject menuObj = new GameObject("MainMenu");
         MainMenu menu = menuObj.AddComponent<MainMenu>();
         UnityEventTools.AddPersistentListener(play.onClick, menu.Play);
         UnityEventTools.AddPersistentListener(quit.onClick, menu.Quit);
+
+        Button lang = MakeButton(canvas.transform, "LangButton", "lang_name", new Vector2(0, -300));
+        UnityEventTools.AddPersistentListener(lang.onClick, menu.NextLanguage);
 
         EditorSceneManager.SaveScene(scene, "Assets/Scenes/MainMenu.unity");
     }
@@ -93,7 +96,7 @@ public class SetupUI
         fill.fillMethod = Image.FillMethod.Horizontal;
         fill.fillOrigin = 0;
         hud.oilBar = fill;
-        MakeText(canvas.transform, "OilLabel", "Lantern oil", 32, new Vector2(1, 1),
+        MakeLocText(canvas.transform, "OilLabel", "lantern_oil", 32, new Vector2(1, 1),
                  new Vector2(-40, -90), new Vector2(420, 50), TextAnchor.UpperRight);
 
         // win / lose panel (hidden at the start)
@@ -107,8 +110,8 @@ public class SetupUI
         hud.endPanel = panel.gameObject;
         hud.endText = MakeText(panel.transform, "EndText", "", 80, new Vector2(0.5f, 0.5f),
                                new Vector2(0, 200), new Vector2(1500, 150), TextAnchor.MiddleCenter);
-        Button restart = MakeButton(panel.transform, "RestartButton", "Restart", new Vector2(0, 20));
-        Button menuBtn = MakeButton(panel.transform, "MenuButton", "Menu", new Vector2(0, -140));
+        Button restart = MakeButton(panel.transform, "RestartButton", "restart", new Vector2(0, 20));
+        Button menuBtn = MakeButton(panel.transform, "MenuButton", "menu", new Vector2(0, -140));
         UnityEventTools.AddPersistentListener(restart.onClick, hud.OnRestart);
         UnityEventTools.AddPersistentListener(menuBtn.onClick, hud.OnMenu);
         panel.gameObject.SetActive(false);
@@ -157,6 +160,16 @@ public class SetupUI
         return t;
     }
 
+    // Text that is translated by LocText
+    static Text MakeLocText(Transform parent, string name, string key, int size, Vector2 anchor,
+                            Vector2 pos, Vector2 box, TextAnchor align)
+    {
+        Text t = MakeText(parent, name, Loc.Get(key), size, anchor, pos, box, align);
+        LocText lt = t.gameObject.AddComponent<LocText>();
+        lt.key = key;
+        return t;
+    }
+
     static Image MakeImage(Transform parent, string name, Color color, Vector2 anchor, Vector2 pos, Vector2 box)
     {
         GameObject go = new GameObject(name);
@@ -177,7 +190,7 @@ public class SetupUI
     {
         Image img = MakeImage(parent, name, new Color(0.25f, 0.3f, 0.5f), new Vector2(0.5f, 0.5f), pos, new Vector2(420, 110));
         Button b = img.gameObject.AddComponent<Button>();
-        MakeText(img.transform, "Label", label, 52, new Vector2(0.5f, 0.5f), Vector2.zero,
+        MakeLocText(img.transform, "Label", label, 52, new Vector2(0.5f, 0.5f), Vector2.zero,
                  new Vector2(420, 110), TextAnchor.MiddleCenter);
         return b;
     }

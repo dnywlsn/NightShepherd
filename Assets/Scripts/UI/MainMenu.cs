@@ -9,6 +9,12 @@ public class MainMenu : MonoBehaviour
         SceneManager.LoadScene("Level1");
     }
 
+    // language button: English -> Russian -> Kazakh
+    public void NextLanguage()
+    {
+        Loc.Next();
+    }
+
     public void Quit()
     {
         Application.Quit();
