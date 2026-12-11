@@ -44,12 +44,14 @@ public class HudUI : MonoBehaviour
     // called by the Restart button
     public void OnRestart()
     {
+        AudioManager.PlayClick();
         GameManager.Instance.Restart();
     }
 
     // called by the Menu button
     public void OnMenu()
     {
+        AudioManager.PlayClick();
         SceneManager.LoadScene("MainMenu");
     }
 }

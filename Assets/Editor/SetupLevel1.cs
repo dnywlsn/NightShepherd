@@ -44,6 +44,7 @@ public class SetupLevel1
         cam.orthographicSize = 6f;
         cam.backgroundColor = new Color(0.05f, 0.07f, 0.15f);
         cam.clearFlags = CameraClearFlags.SolidColor;
+        camObj.AddComponent<AudioListener>();
         camObj.tag = "MainCamera";
         camObj.transform.position = new Vector3(0, 0, -10);
 

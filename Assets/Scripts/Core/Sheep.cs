@@ -5,6 +5,7 @@ public class Sheep : MonoBehaviour
 {
     public void Taken()
     {
+        AudioManager.PlaySheepLost();
         GameManager.Instance.SheepLost();
         Destroy(gameObject);
     }

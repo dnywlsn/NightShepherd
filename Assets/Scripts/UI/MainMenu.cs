@@ -6,12 +6,14 @@ public class MainMenu : MonoBehaviour
 {
     public void Play()
     {
+        AudioManager.PlayClick();
         SceneManager.LoadScene("Level1");
     }
 
     // language button: English -> Russian -> Kazakh
     public void NextLanguage()
     {
+        AudioManager.PlayClick();
         Loc.Next();
     }
 
