@@ -31,7 +31,13 @@ public class HudUI : MonoBehaviour
 
         if (lantern != null)
         {
-            oilBar.fillAmount = lantern.oil / lantern.maxOil;
+            float frac = lantern.oil / lantern.maxOil;
+            oilBar.fillAmount = frac;
+
+            // amber when full, red when almost empty, and it blinks
+            Color c = Color.Lerp(new Color(0.9f, 0.15f, 0.1f), new Color(1f, 0.75f, 0.2f), Mathf.Clamp01(frac * 2f));
+            if (frac < 0.25f) c.a = 0.55f + 0.45f * Mathf.Abs(Mathf.Sin(Time.time * 6f));
+            oilBar.color = c;
         }
 
         if (gm.gameOver && !endPanel.activeSelf)
