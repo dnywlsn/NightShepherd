@@ -23,6 +23,9 @@ public class EffectPool : MonoBehaviour
 
     void Start()
     {
+        // in the test we keep 60 FPS, so the Profiler graph is easy to read
+        if (testBurst) Application.targetFrameRate = 60;
+
         if (!usePool) return;
 
         // make some objects at the start so we do not create them during the game
