@@ -13,6 +13,7 @@ public class OilCan : MonoBehaviour
         {
             lantern.AddOil(oilAmount);
             AudioManager.PlayOil();
+            EffectPool.SpawnPuff(transform.position);
             Destroy(gameObject);
         }
     }
