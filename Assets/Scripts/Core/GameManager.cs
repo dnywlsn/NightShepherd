@@ -57,7 +57,18 @@ public class GameManager : MonoBehaviour
     {
         gameOver = true;
         won = true;
-        if (level != null) SaveData.Unlock(level.number + 1);
+
+        if (level != null)
+        {
+            if (!string.IsNullOrEmpty(level.nextScene) &&
+                Application.CanStreamedLevelBeLoaded(level.nextScene))
+            {
+                SaveData.Unlock(level.number + 1);
+            }
+
+            SaveData.SetBest(level.number, sheepAlive);
+        }
+
         AudioManager.PlayWin();
         Debug.Log("Dawn! You win.");
     }
