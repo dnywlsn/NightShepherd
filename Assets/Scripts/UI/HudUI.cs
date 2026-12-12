@@ -45,18 +45,14 @@ public class HudUI : MonoBehaviour
             endPanel.SetActive(true);
             if (gm.won)
             {
-                endText.text = Loc.Get("win");
+                int best = SaveData.GetBest(gm.level.number);
+                int stars = SaveData.GetStars(gm.level.number);
 
-                if (gm.level != null)
-                {
-                    int best = SaveData.GetBest(gm.level.number);
-                    int stars = SaveData.GetStars(gm.level.number);
+                endText.text = Loc.Get("win") +
+                    "\nBest: " + best + "/3" +
+                    "\nStars: " + stars + "/3";
 
-                    endText.text += "\nBest: " + best + "/3";
-                    endText.text += "\n" +
-                        new string('★', stars) +
-                        new string('☆', 3 - stars);
-                }
+                Debug.Log(endText.text);
             }
             else
             {
