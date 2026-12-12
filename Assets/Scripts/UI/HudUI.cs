@@ -46,16 +46,29 @@ public class HudUI : MonoBehaviour
             if (gm.won)
             {
                 endText.text = Loc.Get("win");
-                endText.text += " | Best: " + SaveData.GetBest(gm.level.number);
+
+                if (gm.level != null)
+                {
+                    int best = SaveData.GetBest(gm.level.number);
+                    int stars = SaveData.GetStars(gm.level.number);
+
+                    endText.text += "\nBest: " + best + "/3";
+                    endText.text += "\n" +
+                        new string('★', stars) +
+                        new string('☆', 3 - stars);
+                }
             }
             else
             {
                 endText.text = Loc.Get("lose");
             }
-
             if (nextButton != null)
             {
-                bool hasNext = gm.won && gm.level != null && gm.level.nextScene != "";
+                bool hasNext = gm.won &&
+                    gm.level != null &&
+                    gm.level.number < SaveData.TotalLevels &&
+                    !string.IsNullOrEmpty(gm.level.nextScene) &&
+                    Application.CanStreamedLevelBeLoaded(gm.level.nextScene);
                 nextButton.SetActive(hasNext);
             }
         }
