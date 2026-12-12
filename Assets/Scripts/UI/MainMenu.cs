@@ -22,7 +22,16 @@ public class MainMenu : MonoBehaviour
     public void Play()
     {
         AudioManager.PlayClick();
-        SceneManager.LoadScene("Level" + SaveData.Unlocked);
+
+        int level = SaveData.Unlocked;
+
+        while (level > 1 &&
+               !Application.CanStreamedLevelBeLoaded("Level" + level))
+        {
+            level--;
+        }
+
+        SceneManager.LoadScene("Level" + level);
     }
 
     // language button: English -> Russian -> Kazakh
