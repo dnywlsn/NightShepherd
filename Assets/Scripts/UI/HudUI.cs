@@ -48,9 +48,9 @@ public class HudUI : MonoBehaviour
                 int best = SaveData.GetBest(gm.level.number);
                 int stars = SaveData.GetStars(gm.level.number);
 
-                endText.text = Loc.Get("win") +
-                    "\nBest: " + best + "/3" +
-                    "\nStars: " + stars + "/3";
+               endText.text = Loc.Get("win") +
+                    "\n" + Loc.Get("best") + ": " + best + "/3" +
+                    "\n" + Loc.Get("stars") + ": " + stars + "/3";
 
                 Debug.Log(endText.text);
             }

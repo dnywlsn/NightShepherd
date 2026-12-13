@@ -27,6 +27,18 @@ public static class Loc
             "Води пальцем по экрану, чтобы идти.\nДержи овец в свете фонаря.\nВолки и лисы боятся света, но масло кончается - собирай канистры!\nКнопка вспышки отпугивает всех волков!",
             "Жүру үшін экранды сүйреңіз.\nҚойларды шам жарығында ұстаңыз.\nҚасқыр мен түлкі жарықтан қорқады, бірақ май таусылады - канистраларды жинаңыз!\nЖарқыл батырмасы барлық қасқырды үркітеді!" } },
         { "flash",       new string[] { "Flash", "Вспышка", "Жарқыл" } },
+        { "best", new string[] { "Best", "Рекорд", "Рекорд" } },
+        { "stars", new string[] { "Stars", "Звёзды", "Жұлдыздар" } },
+        { "progress", new string[] { "Progress", "Прогресс", "Ілгерілеу" } },
+        { "levels", new string[] { "Levels", "Уровни", "Деңгейлер" } },
+        { "level", new string[] { "Level", "Уровень", "Деңгей" } },
+        { "locked", new string[] { "Locked", "Закрыто", "Құлыптаулы" } },
+        { "reset", new string[] { "Reset", "Сбросить", "Қалпына келтіру" } },
+        { "back", new string[] { "Back", "Назад", "Артқа" } },
+        { "select_level", new string[] { "Select Level", "Выбор уровня", "Деңгейді таңдау" } },
+        { "reset_confirm", new string[] { "Reset all progress?", "Сбросить весь прогресс?", "Барлық прогресті өшіру керек пе?" } },
+        { "yes", new string[] { "Yes", "Да", "Иә" } },
+        { "no", new string[] { "No", "Нет", "Жоқ" } },
         { "lang_name",   new string[] { "English", "Русский", "Қазақша" } }
     };
 
@@ -44,12 +56,15 @@ public static class Loc
         }
     }
 
-    public static void SetLanguage(int index)
-    {
-        current = index;
-        PlayerPrefs.SetInt("language", index);
-        if (OnChanged != null) OnChanged();
-    }
+   public static void SetLanguage(int index)
+{
+    current = Mathf.Clamp(index, 0, 2);
+    PlayerPrefs.SetInt("language", current);
+    PlayerPrefs.Save();
+
+    if (OnChanged != null)
+        OnChanged();
+}
 
     public static void Next()
     {

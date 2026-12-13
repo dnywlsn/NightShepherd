@@ -12,7 +12,9 @@ public class AudioManager : MonoBehaviour
     public AudioClip win;
     public AudioClip lose;
     public AudioClip nightMusic;
-
+    
+    [Range(0f, 1f)]
+    public float musicVolume = 0.3f;
     AudioSource sfx;
     AudioSource music;
 
@@ -30,7 +32,7 @@ public class AudioManager : MonoBehaviour
         music = gameObject.AddComponent<AudioSource>();
         music.clip = nightMusic;
         music.loop = true;
-        music.volume = 0.4f;
+        music.volume = musicVolume;
         if (nightMusic != null) music.Play();
     }
 
