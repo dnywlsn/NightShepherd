@@ -167,7 +167,7 @@ public static class SetupPolish
         foreach (Graphic g in canvas.GetComponentsInChildren<Graphic>(true))
         {
             if (g.gameObject == area) continue;
-            if (g.GetComponentInParent<Button>() != null) continue;
+            if (g.GetComponentInParent<Button>(true) != null) continue;
             g.raycastTarget = false;
         }
 
