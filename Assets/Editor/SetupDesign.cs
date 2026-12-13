@@ -39,6 +39,7 @@ public static class SetupDesign
         Import("ui_panel", 100, 40);
         Import("ui_bar", 100, 22);
         Import("ui_bar_fill", 100, 18);
+        SetIcon();
 
         sButton = Load("ui_button");
         sPanel = Load("ui_panel");
@@ -70,6 +71,26 @@ public static class SetupDesign
 
         EditorSceneManager.OpenScene("Assets/Scenes/Level1.unity");
         Debug.Log("Design pass done");
+    }
+
+    // the app icon on the phone
+    static void SetIcon()
+    {
+        string p = "Assets/Sprites/app_icon.png";
+        AssetDatabase.ImportAsset(p);
+        TextureImporter imp = (TextureImporter)AssetImporter.GetAtPath(p);
+        imp.textureType = TextureImporterType.Default;
+        imp.isReadable = false;
+        imp.mipmapEnabled = false;
+        imp.SaveAndReimport();
+
+        Texture2D icon = AssetDatabase.LoadAssetAtPath<Texture2D>(p);
+        UnityEditor.Build.NamedBuildTarget target = UnityEditor.Build.NamedBuildTarget.Android;
+        int count = PlayerSettings.GetIcons(target, IconKind.Application).Length;
+        Texture2D[] icons = new Texture2D[count];
+        for (int i = 0; i < count; i++) icons[i] = icon;
+        PlayerSettings.SetIcons(target, icons, IconKind.Application);
+        PlayerSettings.SetIcons(UnityEditor.Build.NamedBuildTarget.Unknown, new Texture2D[] { icon }, IconKind.Application);
     }
 
     static Sprite Load(string name)
@@ -110,7 +131,23 @@ public static class SetupDesign
         f.count = menu ? 22 : 16;
 
         Camera cam = Camera.main;
-        if (cam != null) cam.backgroundColor = new Color(0.1f, 0.22f, 0.12f);
+        if (cam != null)
+        {
+            cam.backgroundColor = new Color(0.1f, 0.22f, 0.12f);
+            if (!menu && cam.GetComponent<CameraShake>() == null) cam.gameObject.AddComponent<CameraShake>();
+        }
+
+        // oil cans breathe, so they are easy to see
+        foreach (OilCan oc in Object.FindObjectsByType<OilCan>(FindObjectsSortMode.None))
+        {
+            if (oc.GetComponent<Sway>() == null)
+            {
+                Sway w = oc.gameObject.AddComponent<Sway>();
+                w.angle = 8f;
+                w.speed = 2.5f;
+                w.breathe = 0.08f;
+            }
+        }
 
         GameObject canvasObj = GameObject.Find("Canvas");
         if (canvasObj == null) return;
@@ -228,6 +265,23 @@ public static class SetupDesign
         vr.offsetMin = Vector2.zero;
         vr.offsetMax = Vector2.zero;
         v.transform.SetSiblingIndex(menu ? 0 : 1);
+
+        // red / yellow flash layer (the last child, but touches go through it)
+        if (!menu)
+        {
+            RemoveChild(canvas, "ScreenFlash");
+            GameObject sf = new GameObject("ScreenFlash");
+            sf.transform.SetParent(canvas, false);
+            Image sfi = sf.AddComponent<Image>();
+            sfi.color = new Color(1f, 0.1f, 0.1f, 0f);
+            sf.AddComponent<ScreenFlash>();
+            RectTransform sr = sf.GetComponent<RectTransform>();
+            sr.anchorMin = Vector2.zero;
+            sr.anchorMax = Vector2.one;
+            sr.offsetMin = Vector2.zero;
+            sr.offsetMax = Vector2.zero;
+            sf.transform.SetSiblingIndex(2);
+        }
 
         if (menu) LogoForMenu(canvas);
     }
