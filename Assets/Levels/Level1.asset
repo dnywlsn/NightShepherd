@@ -17,3 +17,4 @@ MonoBehaviour:
   sheepToWin: 2
   enemySpeedMultiplier: 1
   nextScene: Level2
+  lanternDrain: 2

@@ -16,6 +16,6 @@ MonoBehaviour:
   patrolSpeed: 1.5
   chaseSpeed: 3
   seeRadius: 6
-  attackRadius: 0.7
+  attackRadius: 0.9
   attackCooldown: 1.5
   fearSpeed: 3.5

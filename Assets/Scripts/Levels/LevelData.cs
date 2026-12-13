@@ -9,4 +9,5 @@ public class LevelData : ScriptableObject
     public int sheepToWin = 2;            // sheep that must survive
     public float enemySpeedMultiplier = 1f;
     public string nextScene = "";         // empty = last level
+    public float lanternDrain = 3f;
 }

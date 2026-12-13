@@ -15,5 +15,6 @@ MonoBehaviour:
   number: 3
   nightLength: 90
   sheepToWin: 2
-  enemySpeedMultiplier: 1.4
+  enemySpeedMultiplier: 1.8
   nextScene: 
+  lanternDrain: 4
