@@ -8,6 +8,7 @@ My part is the enemies: the wolf and the fox.
 - The AI made a mistake: the wolf attacked from a long distance (0.9). The flock died in 3 seconds. I changed the attack distance back to 0.7.
 - I added extra wolves (WolfWave.cs). They come every few seconds and run straight to the nearest sheep.
 - I added the Flash button (LanternFlash.cs). When I press it, all wolves and foxes near me are scared and run away for a few seconds. It costs some oil.
+- I read Wolf.cs and I can explain it. The wolf has 3 states: Patrol, Chase, Attack. Light is checked first, so the wolf always runs away from the lantern. The wolf copies its data with Instantiate, so the level speed does not change the asset file.
 - The AI made the end buttons (Restart, Menu, Next level), but they did not work, because a picture was on top of them. I turned off the touch on that picture and the buttons work now.
 
 ## Zhalgas Kairgali (Levels + balance)
