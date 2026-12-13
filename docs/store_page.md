@@ -8,7 +8,7 @@
 **Contains ads:** yes (rewarded, AdMob)
 **Price:** free
 
-## Short description (max 80 characters)
+## Short description
 Guard your flock with a lantern until dawn.
 
 ## Full description
