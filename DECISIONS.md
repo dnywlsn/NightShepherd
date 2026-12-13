@@ -14,7 +14,9 @@ My part is the enemies: the wolf and the fox.
 - The AI made the end buttons (Restart, Menu, Next level), but they did not work, because a picture was on top of them. I turned off the touch on that picture and the buttons work now.
 
 ## Zhalgas Kairgali (Levels + balance)
-(Zhalgas writes his own lines here. His work: PR #13, LevelData values and lantern drain per level.)
+I added the fuel consumption rate for the lamp. At each level, the rate increases.
+Using AI, I identified errors that sometimes prevented the wolf from attacking the sheep.
+I optimized the joystick for the phone screen and the player’s movement.
 
 ## Didar Nurboluly (Saves + Settings + Sound + UI + Languages)
 (Didar writes his own lines here. His work: PR #12, best sheep count per level, stars, level selection and reset.

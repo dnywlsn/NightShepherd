@@ -2,7 +2,6 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 
 // On-screen joystick for the phone. It appears where the thumb touches the screen.
-// This script sits on a transparent image that covers the whole screen.
 // The buttons are above it in the Canvas, so they still get their taps.
 public class VirtualJoystick : MonoBehaviour, IPointerDownHandler, IDragHandler, IPointerUpHandler
 {
@@ -40,7 +39,6 @@ public class VirtualJoystick : MonoBehaviour, IPointerDownHandler, IDragHandler,
         Vector2 offset = local - center;
         if (offset.magnitude > radius) offset = offset.normalized * radius;
         knob.anchoredPosition = center + offset;
-
         if (player != null) player.joystickInput = offset / radius;
     }
 
