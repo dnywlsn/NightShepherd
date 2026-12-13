@@ -16,8 +16,12 @@ My part is the enemies: the wolf and the fox.
 ## Zhalgas Kairgali (Levels + balance)
 (Zhalgas writes his own lines here. His work: PR #13, LevelData values and lantern drain per level.)
 
-## Didar Nurboluly (Saves + settings)
-(Didar writes his own lines here. His work: PR #12, best sheep count per level, stars, level selection and reset.)
+## Didar Nurboluly (Saves + Settings + Sound + UI + Languages)
+(Didar writes his own lines here. His work: PR #12, best sheep count per level, stars, level selection and reset.
+I asked AI to help me create a save system, star ratings, level selection and progress tracking.
+AI suggested code that caused an error in the win condition, and the result text did not fit on the screen.
+I fixed the condition and adjusted the UI text size in Unity.
+I improved language saving, added new UI translations and made the background music volume configurable.)
 
 ## Parts without an owner yet
 Player + controls, Sound + UI + languages, Ads + performance. The code exists (PlayerController, VirtualJoystick, AudioManager, Loc, AdManager with Google test ids, EffectPool). Owners must be named before the defence.
