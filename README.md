@@ -42,3 +42,9 @@ Package id: com.lanterncrew.nightshepherd.
 ## Notes
 - AdMob: test ids only.
 - Signing keystore is NOT in this repository.
+
+## Design pass (13 Dec 2026)
+- New sprites (ground, animals, trees, bushes, rocks, flowers, UI, logo) are drawn by our own Python scripts in `tools/design_art` (generated with AI help, no downloaded art).
+- Font: Marmelad (SIL Open Font License, `Assets/Fonts/OFL_Marmelad.txt`). Logo text made with Lilita One (OFL).
+- Animations: wind sway, fireflies, lantern flicker, button press and pop-in windows.
+- Android build now includes all 4 scenes and uses landscape orientation.

@@ -24,7 +24,11 @@ public static class BuildAndroid
         PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, "com.lanterncrew.nightshepherd");
         PlayerSettings.bundleVersion = "1.0";
         PlayerSettings.Android.bundleVersionCode = 1;
-        PlayerSettings.defaultInterfaceOrientation = UIOrientation.Portrait;
+        PlayerSettings.defaultInterfaceOrientation = UIOrientation.AutoRotation;
+        PlayerSettings.allowedAutorotateToPortrait = false;
+        PlayerSettings.allowedAutorotateToPortraitUpsideDown = false;
+        PlayerSettings.allowedAutorotateToLandscapeLeft = true;
+        PlayerSettings.allowedAutorotateToLandscapeRight = true;
         PlayerSettings.SetScriptingBackend(NamedBuildTarget.Android, ScriptingImplementation.IL2CPP);
         PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
 
@@ -34,7 +38,12 @@ public static class BuildAndroid
         PlayerSettings.Android.keyaliasName = "nightshepherd";
         PlayerSettings.Android.keyaliasPass = pass;
 
-        string[] scenes = { "Assets/Scenes/MainMenu.unity", "Assets/Scenes/Level1.unity" };
+        string[] scenes = {
+            "Assets/Scenes/MainMenu.unity",
+            "Assets/Scenes/Level1.unity",
+            "Assets/Scenes/Level2.unity",
+            "Assets/Scenes/Level3.unity"
+        };
 
         Build(scenes, outFolder + "/NightShepherd.apk", false);
         Build(scenes, outFolder + "/NightShepherd.aab", true);
