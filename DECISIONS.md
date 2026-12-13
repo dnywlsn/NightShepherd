@@ -10,6 +10,7 @@ My part is the enemies: the wolf and the fox.
 - I added the Flash button (LanternFlash.cs). When I press it, all wolves and foxes near me are scared and run away for a few seconds. It costs some oil.
 - I read Wolf.cs and I can explain it. The wolf has 3 states: Patrol, Chase, Attack. Light is checked first, so the wolf always runs away from the lantern. The wolf copies its data with Instantiate, so the level speed does not change the asset file.
 - I also read Fox.cs and WolfWave.cs and I can explain them. The fox is the same as the wolf but faster, and it steals the sheep at once. WolfWave.cs makes extra wolves: the first after 15 seconds, then one every 18 seconds, and the number of extra wolves is the level number. The extra wolves come from the left or right edge and always go to the nearest sheep.
+- I changed the wolf see radius in WolfData from 6 to 5 by myself. Now the wolf sees the sheep later, so the first part of the night is a little easier.
 - The AI made the end buttons (Restart, Menu, Next level), but they did not work, because a picture was on top of them. I turned off the touch on that picture and the buttons work now.
 
 ## Zhalgas Kairgali (Levels + balance)
