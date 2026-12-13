@@ -32,6 +32,8 @@ public class GameManager : MonoBehaviour
         sheepAlive = FindObjectsByType<Sheep>(FindObjectsSortMode.None).Length;
         timeLeft = nightLength;
         Time.timeScale = 1f;
+        Lantern lantern = FindFirstObjectByType<Lantern>();
+        if (lantern != null && level != null) lantern.drainPerSecond = level.lanternDrain;
     }
 
     void Update()
