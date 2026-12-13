@@ -12,10 +12,9 @@ Unity 6000.3.24f1, 2D, Android.
 ## Who owns what
 | Member | Part |
 |---|---|
-| Aizhan Sagatova | Enemies + AI |
-| Zhalgas Kairgali | Levels + balance |
-| Didar Nurboluly | Saves + settings |
-| not assigned yet | Player + controls, Sound + UI + languages, Ads + performance (shared in the team for now, see DECISIONS.md) |
+| Aizhan Sagatova | Enemies + AI, Ads + performance |
+| Zhalgas Kairgali | Levels + balance, Player + controls |
+| Didar Nurboluly | Saves + settings, Sound + UI + languages |
 
 ## Assets and licences
 | Asset | Source | Licence |
