@@ -6,7 +6,6 @@ public class PlayerController : MonoBehaviour
 {
     public float speed = 4f;
     public Vector2 joystickInput; // the on-screen joystick will write here
-
     Rigidbody2D rb;
 
     void Awake()
@@ -23,7 +22,6 @@ public class PlayerController : MonoBehaviour
         float x = Input.GetAxisRaw("Horizontal");
         float y = Input.GetAxisRaw("Vertical");
         if (x != 0f || y != 0f) input = new Vector2(x, y);
-
         rb.linearVelocity = input.normalized * speed;
     }
 }
