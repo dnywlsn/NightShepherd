@@ -213,6 +213,8 @@ public static class SetupDesign
             card.transform.SetAsFirstSibling();
         }
 
+        if (!menu) AddFunStuff(canvas);
+
         // vignette: dark edges, the touch goes through it
         RemoveChild(canvas, "Vignette");
         GameObject v = new GameObject("Vignette");
@@ -228,6 +230,65 @@ public static class SetupDesign
         v.transform.SetSiblingIndex(menu ? 0 : 1);
 
         if (menu) LogoForMenu(canvas);
+    }
+
+    // Flash button, extra wolves and new oil cans (only in the levels)
+    static void AddFunStuff(Transform canvas)
+    {
+        RemoveChild(canvas, "FlashButton");
+        GameObject fb = new GameObject("FlashButton");
+        fb.transform.SetParent(canvas, false);
+        Image fi = fb.AddComponent<Image>();
+        fi.sprite = sButton;
+        fi.type = Image.Type.Sliced;
+        fi.color = new Color(0.75f, 0.6f, 1f);
+        Button btn = fb.AddComponent<Button>();
+        fb.AddComponent<ButtonFx>();
+        RectTransform fr = fb.GetComponent<RectTransform>();
+        fr.anchorMin = new Vector2(1f, 0f);
+        fr.anchorMax = new Vector2(1f, 0f);
+        fr.pivot = new Vector2(1f, 0f);
+        fr.anchoredPosition = new Vector2(-40, 50);
+        fr.sizeDelta = new Vector2(340, 150);
+
+        GameObject lb = new GameObject("Label");
+        lb.transform.SetParent(fb.transform, false);
+        Text lt = lb.AddComponent<Text>();
+        lt.font = font;
+        lt.fontSize = 48;
+        lt.alignment = TextAnchor.MiddleCenter;
+        lt.color = Color.white;
+        lt.raycastTarget = false;
+        Outline o = lb.AddComponent<Outline>();
+        o.effectColor = new Color(0, 0, 0, 0.85f);
+        o.effectDistance = new Vector2(2, -2);
+        RectTransform lr = lb.GetComponent<RectTransform>();
+        lr.anchorMin = Vector2.zero;
+        lr.anchorMax = Vector2.one;
+        lr.offsetMin = new Vector2(0, 10);
+        lr.offsetMax = Vector2.zero;
+
+        GameObject player = GameObject.Find("Player");
+        if (player != null)
+        {
+            LanternFlash old = player.GetComponent<LanternFlash>();
+            if (old != null) Object.DestroyImmediate(old);
+            LanternFlash lf = player.AddComponent<LanternFlash>();
+            lf.button = btn;
+            lf.label = lt;
+            lf.ringSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/ring.png");
+        }
+
+        GameObject gm = GameObject.Find("GameManager");
+        if (gm != null)
+        {
+            if (gm.GetComponent<WolfWave>() == null) gm.AddComponent<WolfWave>();
+            if (gm.GetComponent<OilSpawner>() == null) gm.AddComponent<OilSpawner>();
+        }
+
+        // the hint has one more line now
+        Transform hint = canvas.Find("HintPanel");
+        if (hint != null) hint.GetComponent<RectTransform>().sizeDelta = new Vector2(1500, 300);
     }
 
     static Color ButtonColor(string n)
