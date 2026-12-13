@@ -28,7 +28,7 @@ Wolves and sly foxes creep in from the dark. Your lantern light scares them away
 ## Graphics
 - Icon 512x512: docs/store/icon_512.png
 - Feature graphic 1024x500: docs/store/feature_1024x500.png
-- Screenshots: docs/store/screenshot_level2.jpg and screenshot_level3.jpg (taken from the Unity Game view; real phone screenshots will replace them when we test on a phone)
+- Screenshots: docs/store/screenshot_level1.jpg, screenshot_level2.jpg and screenshot_level3.jpg (taken from the Unity Game view; real phone screenshots will replace them when we test on a phone)
 
 ## Privacy policy
 docs/privacy_policy.md (to be hosted as a public page for the real store)
