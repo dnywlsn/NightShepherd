@@ -15,7 +15,7 @@ MonoBehaviour:
   enemyName: Wolf
   patrolSpeed: 1.5
   chaseSpeed: 3
-  seeRadius: 6
+  seeRadius: 5
   attackRadius: 0.7
   attackCooldown: 1.5
   fearSpeed: 3.5
