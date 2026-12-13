@@ -1,9 +1,20 @@
 # DECISIONS
 
-Each member writes their own lines: what I asked the AI, what it got wrong, what I changed.
+Each member writes their own lines: what I asked the AI, what it did wrong, what I changed.
 
 ## Aizhan Sagatova (Enemies + AI)
+My part is the enemies: the wolf and the fox.
+- I asked the AI to make the wolf and the fox. They walk between points. When they see a sheep, they go to it. When the lantern light is near, they run away. After some time they give up.
+- The AI made a mistake: the wolf attacked from a long distance (0.9). The flock died in 3 seconds. I changed the attack distance back to 0.7.
+- I added extra wolves (WolfWave.cs). They come every few seconds and run straight to the nearest sheep.
+- I added the Flash button (LanternFlash.cs). When I press it, all wolves and foxes near me are scared and run away for a few seconds. It costs some oil.
+- The AI made the end buttons (Restart, Menu, Next level), but they did not work, because a picture was on top of them. I turned off the touch on that picture and the buttons work now.
 
 ## Zhalgas Kairgali (Levels + balance)
+(Zhalgas writes his own lines here. His work: PR #13, LevelData values and lantern drain per level.)
 
 ## Didar Nurboluly (Saves + settings)
+(Didar writes his own lines here. His work: PR #12, best sheep count per level, stars, level selection and reset.)
+
+## Parts without an owner yet
+Player + controls, Sound + UI + languages, Ads + performance. The code exists (PlayerController, VirtualJoystick, AudioManager, Loc, AdManager with Google test ids, EffectPool). Owners must be named before the defence.
