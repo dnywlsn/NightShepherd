@@ -47,6 +47,8 @@ public class LanternFlash : MonoBehaviour
         timer = cooldown;
         lantern.oil -= oilCost;
         AudioManager.PlayOil();
+        CameraShake.Shake(0.2f, 0.12f);
+        ScreenFlash.Flash(new Color(1f, 0.95f, 0.6f, 0.35f));
 
         foreach (Wolf w in FindObjectsByType<Wolf>(FindObjectsSortMode.None))
         {

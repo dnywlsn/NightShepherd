@@ -60,6 +60,8 @@ public class Sheep : MonoBehaviour
     {
         AudioManager.PlaySheepLost();
         EffectPool.SpawnPuff(transform.position);
+        CameraShake.Shake(0.35f, 0.25f);
+        ScreenFlash.Flash(new Color(1f, 0.1f, 0.1f, 0.45f));
         GameManager.Instance.SheepLost();
         Destroy(gameObject);
     }
