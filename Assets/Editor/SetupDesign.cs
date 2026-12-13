@@ -284,6 +284,58 @@ public static class SetupDesign
         }
 
         if (menu) LogoForMenu(canvas);
+
+        if (!menu) LevelTheme(level, canvas);
+    }
+
+    // Each level has its own look: meadow (1), fog (2), storm (3)
+    static void LevelTheme(int level, Transform canvas)
+    {
+        Color ground = Color.white;
+        Color dark = Color.black;
+        if (level == 2) { ground = new Color(0.7f, 0.85f, 1f); dark = new Color(0.02f, 0.08f, 0.15f); }
+        if (level == 3) { ground = new Color(0.75f, 0.6f, 0.9f); dark = new Color(0.1f, 0f, 0.18f); }
+
+        GameObject g = GameObject.Find("Ground");
+        if (g != null)
+        {
+            SpriteRenderer gr = g.GetComponent<SpriteRenderer>();
+            if (gr != null) gr.color = ground;
+        }
+
+        GameObject night = GameObject.Find("NightOverlay");
+        if (night != null)
+        {
+            NightOverlay no = night.GetComponent<NightOverlay>();
+            if (no != null && no.darkness != null)
+            {
+                Color c = dark;
+                c.a = no.darkness.color.a;
+                no.darkness.color = c;
+            }
+        }
+
+        RemoveChild(canvas, "Mist");
+        RemoveByName("StormLightning");
+        if (level == 2)
+        {
+            GameObject m = new GameObject("Mist");
+            m.transform.SetParent(canvas, false);
+            Image mi = m.AddComponent<Image>();
+            mi.color = new Color(0.8f, 0.9f, 1f, 0.2f);
+            mi.raycastTarget = false;
+            RectTransform mr = m.GetComponent<RectTransform>();
+            mr.anchorMin = Vector2.zero;
+            mr.anchorMax = Vector2.one;
+            mr.offsetMin = Vector2.zero;
+            mr.offsetMax = Vector2.zero;
+            m.transform.SetSiblingIndex(2);
+        }
+        if (level == 3)
+        {
+            GameObject l = new GameObject("StormLightning");
+            l.AddComponent<Lightning>();
+        }
     }
 
     // Flash button, extra wolves and new oil cans (only in the levels)

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Level1
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
   number: 1
-  nightLength: 60
+  nightLength: 40
   sheepToWin: 2
   enemySpeedMultiplier: 1
   nextScene: Level2
