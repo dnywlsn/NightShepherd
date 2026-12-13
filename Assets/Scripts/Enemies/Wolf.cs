@@ -15,17 +15,24 @@ public class Wolf : MonoBehaviour
     Sheep target;
     Lantern lantern;
     Rigidbody2D rb;
+    float scareTimer = 0f;       // the lantern flash makes the enemy run away
+    public bool speedReady = false; // extra wolves are copies, their data is already ready
+    public bool hunter = false;  // extra wolves always hunt the nearest sheep
 
     void Start()
     {
         // own copy of the data, so the level speed does not change the asset
-        data = Instantiate(data);
-        if (GameManager.Instance != null)
+        if (!speedReady)
         {
-            float m = GameManager.Instance.enemySpeedMultiplier;
-            data.patrolSpeed *= m;
-            data.chaseSpeed *= m;
-            data.fearSpeed *= m;
+            data = Instantiate(data);
+            if (GameManager.Instance != null)
+            {
+                float m = GameManager.Instance.enemySpeedMultiplier;
+                data.patrolSpeed *= m;
+                data.chaseSpeed *= m;
+                data.fearSpeed *= m;
+            }
+            speedReady = true;
         }
 
         rb = GetComponent<Rigidbody2D>();
@@ -42,6 +49,16 @@ public class Wolf : MonoBehaviour
         }
 
         attackTimer -= Time.deltaTime;
+
+        // scared by the flash: run away from the shepherd
+        if (scareTimer > 0f && lantern != null)
+        {
+            scareTimer -= Time.deltaTime;
+            Vector2 run = (transform.position - lantern.transform.position).normalized;
+            rb.linearVelocity = run * data.fearSpeed * 1.4f;
+            state = State.Patrol;
+            return;
+        }
 
         // light has the highest priority: run away
         if (IsInLight())
@@ -68,7 +85,7 @@ public class Wolf : MonoBehaviour
     {
         // look for a sheep
         target = FindNearestSheep();
-        if (target != null && Vector2.Distance(transform.position, target.transform.position) < data.seeRadius)
+        if (target != null && (hunter || Vector2.Distance(transform.position, target.transform.position) < data.seeRadius))
         {
             state = State.Chase;
             return;
@@ -97,7 +114,7 @@ public class Wolf : MonoBehaviour
         }
 
         float dist = Vector2.Distance(transform.position, target.transform.position);
-        if (dist > data.seeRadius * 1.5f)
+        if (!hunter && dist > data.seeRadius * 1.5f)
         {
             state = State.Patrol;   // sheep is too far, give up
         }
@@ -127,6 +144,11 @@ public class Wolf : MonoBehaviour
             attackTimer = data.attackCooldown;
             state = State.Patrol;
         }
+    }
+
+    public void Scare(float seconds)
+    {
+        scareTimer = seconds;
     }
 
     void MoveTo(Vector2 goal, float speed)
